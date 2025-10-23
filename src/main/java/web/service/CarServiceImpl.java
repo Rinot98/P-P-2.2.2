@@ -1,15 +1,16 @@
-package web.Service;
+package web.service;
 
 import org.springframework.stereotype.Service;
 import web.model.Car;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CarServiceImpl implements CarService {
 
-    private List<Car> cars = new ArrayList<>();
+    private final List<Car> cars = new ArrayList<>();
 
     public CarServiceImpl() {
         cars.add(new Car("BMW", 2010, 100000));
@@ -20,14 +21,10 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
-    public List<Car> getCars(int count, List<Car> cars) {
-        if (count >= cars.size()) {
-            return cars;
-        }
-        return cars.subList(0, count);
+    public List<Car> getCars(int count) {
+        return cars.stream()
+                .limit(count)
+                .collect(Collectors.toList());
     }
 
-    public List<Car> getAllCars() {
-        return cars;
-    }
 }

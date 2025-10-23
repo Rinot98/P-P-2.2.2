@@ -4,10 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import web.Service.CarService;
-import web.model.Car;
-
-import java.util.List;
+import web.service.CarService;
 
 @Controller
 public class CarController {
@@ -20,8 +17,7 @@ public class CarController {
 
     @GetMapping(value = "/cars")
     public String getCars(@RequestParam(defaultValue = "5") int count, ModelMap model) {
-        List<Car> allCars = carService.getAllCars();
-        model.addAttribute("cars", carService.getCars(count, allCars));
+        model.addAttribute("cars", carService.getCars(count));
         return "cars";
     }
 
